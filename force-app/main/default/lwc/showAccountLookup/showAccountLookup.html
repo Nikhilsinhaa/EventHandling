@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title="Search Account" icon-name="standard:search">
+        <lightning-record-picker
+            label="Accounts"
+            placeholder="Search Accounts..."
+            object-api-name="Account"
+            onchange={handleChange}
+            >
+        </lightning-record-picker>
+
+        <template lwc:if={showTable}>
+        <lightning-layout>
+            <lightning-layout-item>
+                <lightning-datatable
+                    key-field = "Id"
+                    data = {contactList}
+                    columns = {columns}
+                    >
+                </lightning-datatable>
+            </lightning-layout-item>
+        </lightning-layout>
+        </template>
+
+    </lightning-card>
+
+</template>
